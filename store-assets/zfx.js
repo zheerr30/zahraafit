@@ -132,13 +132,23 @@ if('IntersectionObserver' in W){
   secs.forEach(function(x){io.observe(x)});
 }else secs.forEach(function(x){x.classList.add('in')});
 
+
+/* reliable in-page jumps: correct after lazy content shifts the layout */
+function zfOff(){var o=0;$$('header,.store-header,#mainnav,.main-nav-container').forEach(function(h){var cs=getComputedStyle(h),r=h.getBoundingClientRect();if((cs.position==='fixed'||cs.position==='sticky')&&r.top<=1&&r.bottom>o&&r.bottom<200)o=r.bottom});return o+10}
+function zfGo(el){
+  function y(){return el.getBoundingClientRect().top+(W.pageYOffset||DE.scrollTop)-zfOff()}
+  W.scrollTo({top:y(),behavior:'smooth'});
+  [700,1300,2200].forEach(function(t){setTimeout(function(){var d=el.getBoundingClientRect().top-zfOff();if(Math.abs(d)>30)W.scrollTo({top:y(),behavior:t<2000?'smooth':'auto'})},t)});
+}
+W.zfGo=zfGo;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.zfx a[href^="#zf"]');if(!a)return;var g=document.getElementById(a.getAttribute('href').slice(1));if(!g)return;e.preventDefault();e.stopPropagation();zfGo(g)},true);
 /* teasers */
 var T=[['#zfx-A .mbody','افحص قوامك بكاميرا جوالك','#zfx-B'],['#zfx-E .soft','احسب سعراتك وشوف جدولك المناسب','#zf-calc'],['#zf-calc','شوف شكل أسبوعك يوم بيوم','#zfx-F .zfs']];
 var tio='IntersectionObserver' in W?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');tio.unobserve(e.target)}})},{threshold:.6}):null;
 function addTeasers(){
   T.forEach(function(t){var host=$(t[0]), tgt=$(t[2]); if(!host||!tgt||host.__tz) return; host.__tz=1;
     var d=document.createElement('div'); d.className='tz'; d.innerHTML='<span>↓</span> تحت: '+t[1];
-    d.addEventListener('click',function(){var g=$(t[2]); if(g) g.scrollIntoView({behavior:'smooth',block:'start'})});
+    d.addEventListener('click',function(){var g=$(t[2]); if(g) zfGo(g)});
     var wrap=host.id==='zf-calc'?(function(){var w=document.createElement('div');w.className='zfx';w.style.textAlign='center';w.style.paddingBottom='26px';host.appendChild(w);return w})():host;
     wrap.appendChild(d); if(tio) tio.observe(d); else d.classList.add('in');
   });

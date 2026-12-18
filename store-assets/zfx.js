@@ -97,12 +97,9 @@ function mfFallback(){
   nosticky=true; mf.classList.add('nosticky'); mf.style.height=''; inn.style.cssText=''; 
   if(nn) nn.style.display='none';
 }
-function mfPin(mode){
-  if(inn.__m===mode) return; inn.__m=mode; var st=inn.style;
-  st.left='0'; st.right='0'; st.width='auto';
-  if(mode==='pin'){ st.position='fixed'; st.top='0'; st.bottom='auto'; st.zIndex='1'; }
-  else if(mode==='post'){ st.position='absolute'; st.top='auto'; st.bottom='0'; st.zIndex=''; }
-  else { st.position='absolute'; st.top='0'; st.bottom='auto'; st.zIndex=''; }
+function mfPin(off){
+  var st=inn.style; st.position='absolute'; st.left='0'; st.right='0'; st.width='auto'; st.bottom='auto';
+  st.top='0'; st.transform='translate3d(0,'+off+'px,0)';
 }
 var hero=$('#zfx-A .zh');
 function calcEl(){return document.getElementById('zf-calc')}
@@ -112,8 +109,7 @@ function tick(){
   if(mf){
     var H=W.innerHeight, r=mf.getBoundingClientRect(), span=mf.offsetHeight-H;
     if(!nosticky){
-      var mode=r.top>0?'pre':(r.bottom<H?'post':'pin'); mfPin(mode);
-      if(mode==='pin'){ var ir=inn.getBoundingClientRect(); if(Math.abs(ir.top)>8){ mfFallback(); } }
+      mfPin(Math.round(Math.min(Math.max(-r.top,0),Math.max(span,0))));
     }
     var p, k;
     if(!nosticky){ p=Math.min(1,Math.max(0,-r.top/span)); k=Math.min(ls.length,Math.floor(p*ls.length*1.15+(p>0.02?1:0))); }
@@ -141,7 +137,7 @@ if('IntersectionObserver' in W){
 
 
 /* reliable in-page jumps: correct after lazy content shifts the layout */
-function zfOff(){var o=0;$$('header,.store-header,#mainnav,.main-nav-container').forEach(function(h){var cs=getComputedStyle(h),r=h.getBoundingClientRect();if((cs.position==='fixed'||cs.position==='sticky')&&r.top<=1&&r.bottom>o&&r.bottom<200)o=r.bottom});return o+10}
+function zfOff(){var o=0,seen=[];[0.25,0.5,0.75].forEach(function(fx){(document.elementsFromPoint?document.elementsFromPoint(W.innerWidth*fx,4):[]).forEach(function(e){for(var n=e;n&&n!==document.body&&n!==DE;n=n.parentElement){if(seen.indexOf(n)>=0)break;seen.push(n);if(n.closest('.zfx,.zfx-layer'))break;var cs=getComputedStyle(n);if(cs.position==='fixed'||cs.position==='sticky'){var r=n.getBoundingClientRect();if(r.top<=2&&r.bottom>o&&r.bottom<W.innerHeight*0.3)o=r.bottom}}})});return Math.round(o)+12}
 function zfGo(el){
   function y(){return el.getBoundingClientRect().top+(W.pageYOffset||DE.scrollTop)-zfOff()}
   W.scrollTo({top:y(),behavior:'smooth'});

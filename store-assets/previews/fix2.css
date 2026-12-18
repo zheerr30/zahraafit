@@ -1,0 +1,15 @@
+.s-block--bundle-html-content:has(.zfx.blk:not(#zfx-A)),.s-block-html-content:has(> .zfx.blk:not(#zfx-A)){margin-top:0!important}
+#zf-calc #zf-quiz{background:#fff;border:1px solid #e9ecf2;border-radius:22px;padding:20px 16px 18px;box-shadow:0 14px 34px rgba(16,27,52,.09)}
+#zf-calc #zf-quiz .zf-bar{height:8px;background:#eef0f5}
+#zf-calc #zf-quiz .zf-count{font-weight:700;color:#E8602C}
+#zf-calc #zf-quiz .zf-q{font-size:23px;font-weight:700;color:#101B34}
+#zf-calc #zf-quiz .zf-hint{font-size:13.5px;margin-bottom:16px}
+#zf-calc #zf-quiz .zf-seg{gap:10px}
+#zf-calc #zf-quiz .zf-opt span{background:#FFF5F0;border:1.5px solid #F5C6AE;border-radius:16px;padding:18px 8px;font-size:17px;font-weight:700;color:#101B34;box-shadow:0 4px 12px rgba(232,96,44,.08)}
+#zf-calc #zf-quiz .zf-opt small{font-size:12.5px;color:#9a6a55;margin-top:4px}
+#zf-calc #zf-quiz .zf-opt:hover span{border-color:#E8602C}
+#zf-calc #zf-quiz .zf-opt input:checked+span{background:#E8602C;border-color:#E8602C;color:#fff;box-shadow:0 8px 20px rgba(232,96,44,.35)}
+#zf-calc #zf-quiz .zf-opt input:checked+span small{color:rgba(255,255,255,.85)}
+#zf-calc #zf-quiz .zf-stack .zf-opt span{padding:14px 16px}
+#zfx-B > .sec:last-child{padding-bottom:22px!important}
+#zfx-C > .sec:first-child{padding-top:26px!important}

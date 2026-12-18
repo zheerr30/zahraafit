@@ -1,0 +1,27 @@
+.zfx,.zfx h1,.zfx h2,.zfx h3,.zfx h4,.zfx p,.zfx a,.zfx b,.zfx em,.zfx span,.zfx div,.zfx small,.zfx button,.zfx label,.zfx li,.zfx input{font-family:"PingARLT",system-ui,sans-serif!important}
+.zfx .zh-title{font-size:27px!important;font-weight:700!important;line-height:1.4!important}
+.zfx .mf-l{font-size:24px!important;font-weight:700!important}
+.zfx .mf-l.q{font-size:20px!important}
+.zfx .mf-l small{font-size:13px!important;font-weight:400!important}
+.zfx .ttl{font-size:21px!important;font-weight:700!important}
+.zfx .p-h,.zfx .zf-h1{font-size:19px!important;font-weight:700!important}
+.zfx .s-h{font-size:18px!important}
+.zfx .big{font-size:36px!important}
+.zfx .zf-kcal{font-size:40px!important}
+.zfx .btn,.zfx .p-btn{font-size:15px!important;font-weight:700!important}
+.zfx .stat b{font-size:22px!important}
+#zf-calc #zf-quiz{background:#fff;border:1px solid #e9ecf2;border-radius:20px;padding:18px 14px 16px;box-shadow:0 12px 30px rgba(16,27,52,.08)}
+#zf-calc #zf-quiz .zf-bar{height:7px;background:#eef0f5}
+#zf-calc #zf-quiz .zf-count{font-weight:700;color:#E8602C}
+#zf-calc #zf-quiz .zf-q{font-size:19px!important;font-weight:700;color:#101B34}
+#zf-calc #zf-quiz .zf-hint{font-size:13px;margin-bottom:14px}
+#zf-calc #zf-quiz .zf-seg{gap:9px}
+#zf-calc #zf-quiz .zf-opt span{background:#FFF5F0;border:1.5px solid #F5C6AE;border-radius:14px;padding:14px 8px;font-size:15px;font-weight:700;color:#101B34}
+#zf-calc #zf-quiz .zf-opt small{font-size:12px;color:#9a6a55;margin-top:3px;font-weight:400}
+#zf-calc #zf-quiz .zf-opt input:checked+span{background:#E8602C;border-color:#E8602C;color:#fff;box-shadow:0 6px 16px rgba(232,96,44,.3)}
+#zf-calc #zf-quiz .zf-opt input:checked+span small{color:rgba(255,255,255,.85)}
+#zf-calc #zf-quiz .zf-stack .zf-opt span{padding:12px 14px}
+.s-block--bundle-html-content:has(.zfx.blk:not(#zfx-A)),.s-block-html-content:has(> .zfx.blk:not(#zfx-A)){margin-top:0!important}
+#zfx-B > .sec:last-child{padding-bottom:22px!important}
+#zfx-C > .sec:first-child{padding-top:26px!important}
+.zfx .stat b{font-family:"Readex Pro",sans-serif!important}

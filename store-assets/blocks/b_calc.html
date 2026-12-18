@@ -1,0 +1,100 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zheerr30/zahraafit@0b5d10a757ae3cb7ef60b06550b9b72bf800f639/store-assets/zfx.css">
+<div class="zfx blk" id="zfx-calc" dir="rtl">
+<div class="zfcalc" id="zf-calc" dir="rtl">
+<div class="zf-outer">
+<div class="zf-head">
+<div class="zf-h1">إذا وصلت لهنا، <em>يعني جاد بهدفك.</em></div>
+<p class="zf-intro">ست أسئلة سريعة، نحسب السعرات اليومية ونوجهك للخطة المناسبة لحالتك بالضبط.</p>
+</div>
+<div id="zf-quiz">
+<div class="zf-prog"><div class="zf-bar"><div class="zf-fill" id="zf-fill"></div></div><span class="zf-count" id="zf-count">١ من ٦</span></div>
+<div class="zf-stage">
+<div class="zf-step zf-cur" data-step="1">
+<p class="zf-q">وش تحتاج؟</p><span class="zf-hint">اختار وننتقل للسؤال اللي بعده</span>
+<div class="zf-seg zf-three">
+<label class="zf-opt"><input type="radio" name="zfneed" value="both"><span>الاثنين<small>غذاء وتمارين</small></span></label>
+<label class="zf-opt"><input type="radio" name="zfneed" value="food"><span>غذائي<small>أكل فقط</small></span></label>
+<label class="zf-opt"><input type="radio" name="zfneed" value="train"><span>رياضي<small>تمارين فقط</small></span></label>
+</div>
+</div>
+<div class="zf-step" data-step="2">
+<p class="zf-q">الجنس</p><span class="zf-hint">لحساب السعرات</span>
+<div class="zf-seg zf-two">
+<label class="zf-opt"><input type="radio" name="zfsex" value="f"><span>أنثى</span></label>
+<label class="zf-opt"><input type="radio" name="zfsex" value="m"><span>ذكر</span></label>
+</div>
+</div>
+<div class="zf-step" data-step="3">
+<p class="zf-q">القياسات</p><span class="zf-hint">العمر والطول والوزن</span>
+<div class="zf-nums">
+<div class="zf-num"><label for="zf-age">العمر</label><input id="zf-age" type="number" inputmode="numeric" placeholder="28"></div>
+<div class="zf-num"><label for="zf-ht">الطول (سم)</label><input id="zf-ht" type="number" inputmode="numeric" placeholder="163"></div>
+<div class="zf-num"><label for="zf-wt">الوزن (كجم)</label><input id="zf-wt" type="number" inputmode="numeric" placeholder="70"></div>
+</div>
+<button type="button" class="zf-go" id="zf-next3">التالي</button>
+<div class="zf-err" id="zf-err"></div>
+</div>
+<div class="zf-step" data-step="4">
+<p class="zf-q">مستوى الحركة اليومية</p><span class="zf-hint">اختار الأقرب ليومك</span>
+<div class="zf-seg zf-four">
+<label class="zf-opt"><input type="radio" name="zfact" value="1.2"><span>خفيفة جدا<small>جلوس أغلب اليوم</small></span></label>
+<label class="zf-opt"><input type="radio" name="zfact" value="1.375"><span>خفيفة<small>حركة بسيطة</small></span></label>
+<label class="zf-opt"><input type="radio" name="zfact" value="1.55"><span>متوسطة<small>تمرين ٣ أو ٤ أيام</small></span></label>
+<label class="zf-opt"><input type="radio" name="zfact" value="1.725"><span>عالية<small>تمرين ٥ أو ٦ أيام</small></span></label>
+</div>
+</div>
+<div class="zf-step" data-step="5">
+<p class="zf-q">الهدف</p><span class="zf-hint">اختر المرحلة المناسبة</span>
+<div class="zf-seg zf-stack">
+<label class="zf-opt"><input type="radio" name="zfgoal" value="cut"><span><b>تنشيف</b><small>نزول الدهون مع المحافظة على العضل أو زيادته. الوزن ينزل ومعالم الجسم تبان أوضح. الأكل أقل من الاحتياج مع تمرين مقاومة.</small></span></label>
+<label class="zf-opt"><input type="radio" name="zfgoal" value="bulk"><span><b>تضخيم</b><small>بناء كتلة عضلية وزيادة الوزن. الأكل أكثر من الاحتياج عشان يلقى الجسم مادة يبني منها.</small></span></label>
+<label class="zf-opt"><input type="radio" name="zfgoal" value="recomp"><span><b>إعادة تشكيل الجسم</b><small>الوزن يثبت تقريبا، بس تركيبته تتغير: دهون تنقص وعضل يزيد. أبطأ من الاثنين فوق، لكن بدون تقلبات في الوزن. مناسب للبدايات أو لمن وزنه قريب من هدفه.</small></span></label>
+</div>
+</div>
+<div class="zf-step" data-step="6">
+<p class="zf-q">مكان التمرين</p><span class="zf-hint">وين بتتمرن؟</span>
+<div class="zf-seg zf-three">
+<label class="zf-opt"><input type="radio" name="zfgym" value="gym"><span>النادي</span></label>
+<label class="zf-opt"><input type="radio" name="zfgym" value="weights"><span>أثقال بالبيت</span></label>
+<label class="zf-opt"><input type="radio" name="zfgym" value="body"><span>بدون معدات</span></label>
+</div>
+</div>
+</div>
+<button type="button" class="zf-backbtn" id="zf-back" style="visibility:hidden">→ السؤال السابق</button>
+</div>
+<div class="zf-result" id="zf-result">
+<div class="zf-readout">
+<p class="zf-cap">الاحتياج اليومي</p>
+<div class="zf-kcal" id="zf-kcal">٠</div>
+<p class="zf-unit">سعرة حرارية / اليوم</p>
+</div>
+<p class="zf-approx"><b>هذا رقم تقريبي.</b> السعرات الدقيقة والماكروز تنحسب داخل الجدول الغذائي على الوزن والطول والنشاط والهدف، وتتوزع على الوجبات بالجرام.</p>
+<div class="zf-pick-title">الخطة المخصصة</div>
+<p class="zf-pick-sub" id="zf-picksub"></p>
+<a class="zf-prod" id="zf-card" href="#" target="_blank" rel="noopener">
+<span class="zf-tag">مخصص</span>
+<span class="zf-cbody"><span class="zf-nm" id="zf-cname"></span><span class="zf-ds" id="zf-cdesc"></span></span>
+<span class="zf-pr" id="zf-cprice"></span>
+</a>
+<p class="zf-trust"><span>★★★★★</span> ٤٫٨ من أكثر من ٦٣٠ تقييم · يوصلك خلال ٣ أيام عمل</p>
+<div class="zf-up" id="zf-up"></div>
+<a class="zf-follow" href="https://zahraafit.com/category/VDqgdq" target="_blank" rel="noopener"><b>تبي أحد يتابعك كل أسبوع؟</b>باقات المتابعة: مراجعة أسبوعية وتعديل الجدول حسب تقدمك</a>
+<div class="zf-steps">
+<b>كيف تستلم الخطة؟</b>
+<ol>
+<li>اطلب الخطة من المتجر</li>
+<li>خلال ٢٤ ساعة يوصلك رابط على الواتساب</li>
+<li>هنا تشرح لنا هدفك بالتفصيل: الأكل المفضل، ظروف الجسم، الإصابات، ووش تم تجربته قبل. كل اللي تكتبه ياخذ بالحسبان</li>
+<li>يوصلك الجدول خلال ٣ أيام عمل</li>
+</ol>
+</div>
+<div class="zf-alt" id="zf-alt"></div>
+<p class="zf-note">الجدول الغذائي ليس علاجيا. مع وجود حالة صحية، أو حمل أو رضاعة، أو علاج يأثر على الوزن، التوجه لقسم التغذية العلاجية أنسب.</p>
+<button type="button" class="zf-restart" id="zf-restart">إعادة الحساب</button>
+</div>
+</div>
+<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" style="display:none;width:0;height:0" onload="(function(){var c=document.getElementById('zf-code');if(c&&!window.__zfRan){window.__zfRan=1;try{(new Function(c.textContent))();}catch(e){}}})()" onerror="(function(){var c=document.getElementById('zf-code');if(c&&!window.__zfRan){window.__zfRan=1;try{(new Function(c.textContent))();}catch(e){}}})()">
+</div>
+</div>
+<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" style="display:none!important;width:0;height:0" onload="(function(){if(window.__zfxL)return;window.__zfxL=1;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/zheerr30/zahraafit@0b5d10a757ae3cb7ef60b06550b9b72bf800f639/store-assets/zfx.js';document.body.appendChild(s);})()" onerror="(function(){if(window.__zfxL)return;window.__zfxL=1;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/zheerr30/zahraafit@0b5d10a757ae3cb7ef60b06550b9b72bf800f639/store-assets/zfx.js';document.body.appendChild(s);})()">
+<script>(function(){if(window.__zfxL)return;window.__zfxL=1;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/zheerr30/zahraafit@0b5d10a757ae3cb7ef60b06550b9b72bf800f639/store-assets/zfx.js';document.body.appendChild(s);})();</script>

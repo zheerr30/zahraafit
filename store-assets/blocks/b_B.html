@@ -1,0 +1,73 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zheerr30/zahraafit@0b5d10a757ae3cb7ef60b06550b9b72bf800f639/store-assets/zfx.css">
+<div class="zfx blk" id="zfx-B" dir="rtl">
+<div class="sec" style="text-align:right"><div class="zfp" dir="rtl">
+<div class="p-wrap">
+<!-- intro -->
+<div class="p-scr on" data-s="intro">
+<div class="p-h">افحص <em>قوامك</em> في دقيقة</div>
+<p class="p-sub">بكاميرا جوالك. الصورة ما تطلع من جهازك أبد.</p>
+<div class="p-scan" aria-hidden="true">
+<svg viewBox="0 0 150 300" fill="none" aria-hidden="true">
+<rect x="8" y="3" width="134" height="294" rx="24" fill="#F5F6F8" stroke="#D5D9E0" stroke-width="2"/>
+<rect x="58" y="12" width="34" height="6" rx="3" fill="#D5D9E0"/>
+<g stroke="#E8602C" stroke-width="3" stroke-linecap="round"><path d="M24 40v-12h12M126 40v-12h-12M24 266v12h12M126 266v12h-12"/></g>
+<g fill="#101B34"><circle cx="75" cy="62" r="13"/><rect x="70" y="72" width="10" height="10" rx="3"/>
+<path d="M50 84h50q6 0 6 7l-8 74q-1 7-8 7H60q-7 0-8-7l-8-74q0-7 6-7z"/></g>
+<g stroke="#101B34" stroke-linecap="round"><path d="M49 90l-10 70M101 90l10 70" stroke-width="10"/><path d="M65 170l-3 92M85 170l3 92" stroke-width="13"/></g>
+<g stroke="#E8602C" stroke-width="1.6" stroke-dasharray="4 4"><path d="M24 88h102M24 168h102"/></g>
+<g fill="#fff" stroke="#E8602C" stroke-width="2.4"><circle cx="49" cy="88" r="4.5"/><circle cx="101" cy="88" r="4.5"/><circle cx="62" cy="168" r="4.5"/><circle cx="88" cy="168" r="4.5"/></g>
+</svg>
+<span class="line"></span>
+</div>
+<ul class="p-list">
+<li><i>١</i>حط الجوال على مستوى الصدر، وابعد لين يبان جسمك كامل</li>
+<li><i>٢</i>وقفة أمامية، بعدها لفة على جنبك</li>
+<li><i>٣</i>نقيس الكتفين والحوض والرأس، وتطلع لك النتيجة</li>
+</ul>
+<button type="button" class="p-btn" data-act="cam">ابدأ الفحص بالكاميرا</button>
+<button type="button" class="p-btn ghost" data-act="up">أو ارفع صورتين</button>
+<p class="p-priv">الفحص كله يصير داخل متصفحك، وما نحفظ أي صورة.</p>
+<div class="p-err" data-err></div>
+</div>
+<!-- camera -->
+<div class="p-scr" data-s="cam">
+<div class="p-cam">
+<video playsinline muted></video><canvas></canvas>
+<div class="p-guide"></div>
+<div class="p-step"><span class="p-chip" data-stepchip>١ من ٢: وجهك للكاميرا</span><span class="p-chip" data-close style="cursor:pointer">إلغاء</span></div>
+<div class="p-count" data-count></div>
+<div class="p-msg" data-msg>جاري تشغيل الكاميرا…</div>
+</div>
+</div>
+<!-- upload -->
+<div class="p-scr" data-s="up">
+<div class="p-h" style="font-size:18px">ارفع صورتين لجسمك كامل</div>
+<p class="p-sub">من الرأس للقدم، بلبس رياضي، وخلفية سادة</p>
+<div class="p-up">
+<label class="p-upb"><b>من الأمام</b>اضغط للرفع<input type="file" accept="image/*" data-file="front"></label>
+<label class="p-upb"><b>من الجنب</b>اختياري<input type="file" accept="image/*" data-file="side"></label>
+</div>
+<button type="button" class="p-btn" data-act="analyze" style="margin-top:12px">حلل القوام</button>
+<button type="button" class="p-btn ghost" data-act="back">رجوع</button>
+<div class="p-err" data-err2></div>
+</div>
+<!-- result -->
+<div class="p-scr" data-s="res">
+<div class="p-h" style="font-size:19px">نتيجة <em>قوامك</em></div>
+<div class="p-score">
+<div class="p-ring"><svg width="110" height="110"><circle cx="55" cy="55" r="48" stroke="#E4E7EC" stroke-width="9" fill="none"/><circle data-arc cx="55" cy="55" r="48" stroke="#E8602C" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition:stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1)"/></svg><b data-score>٠</b></div>
+<span data-scoretxt style="font-size:13px;color:var(--mut)"></span>
+</div>
+<div data-items></div>
+<p class="p-note">هذا مؤشر مبدئي من صورة، وما يغني عن تقييم مختص. الإضاءة وزاوية الجوال واللبس تأثر على القياس.</p>
+<div class="p-plan" data-plan></div>
+<a class="p-btn" href="#zf-calc" data-act="tocalc">ابدأ جدولك المخصص</a>
+<a class="p-btn ghost" href="https://zahraafit.vercel.app/posture-check.html" target="_blank" rel="noopener">التقييم الكامل للقوام</a>
+<button type="button" class="p-link" data-act="again">أعد الفحص</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" style="display:none!important;width:0;height:0" onload="(function(){if(window.__zfxL)return;window.__zfxL=1;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/zheerr30/zahraafit@0b5d10a757ae3cb7ef60b06550b9b72bf800f639/store-assets/zfx.js';document.body.appendChild(s);})()" onerror="(function(){if(window.__zfxL)return;window.__zfxL=1;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/zheerr30/zahraafit@0b5d10a757ae3cb7ef60b06550b9b72bf800f639/store-assets/zfx.js';document.body.appendChild(s);})()">
+<script>(function(){if(window.__zfxL)return;window.__zfxL=1;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/zheerr30/zahraafit@0b5d10a757ae3cb7ef60b06550b9b72bf800f639/store-assets/zfx.js';document.body.appendChild(s);})();</script>

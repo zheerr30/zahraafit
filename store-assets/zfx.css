@@ -385,6 +385,11 @@
 .zfx .mf.nosticky .mf-l{margin-bottom:24vh}
 .zfx .mf.nosticky .mf-l.q{margin-bottom:0}
 .zfx .zh .zh-btn{display:inline-flex!important;flex:0 0 auto!important;height:auto!important;max-height:56px;align-self:center!important}
+.zfx .hero.zh{background:radial-gradient(120% 55% at 50% 48%,#1b2a4d 0%,var(--zn) 68%)!important}
+body.index .store-header,body.index .store-header .top-navbar{background:#111C36!important;border-color:rgba(255,255,255,.08)!important}
+body.index .main-nav-container.fixed-header .inner{background:rgba(17,28,54,.96)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 1px 0 rgba(255,255,255,.06)!important}
+body.index .main-nav-container.fixed-header .navbar-brand img{filter:brightness(0) invert(1)!important}
+body.index .main-nav-container.fixed-header .header__main-row a,body.index .main-nav-container.fixed-header .header__main-row button,body.index .main-nav-container.fixed-header .header__main-row i,body.index .main-nav-container.fixed-header .header__main-row svg{color:#fff!important}
 @media(min-width:900px){.zfx .zh{min-height:560px}.zfx .zh-title{font-size:44px}.zfx .ttl{font-size:30px}.zfx .rq{flex-basis:44%}.zfx .cats{grid-template-columns:repeat(4,1fr)}.zfx .feats{grid-template-columns:repeat(4,1fr)}}
 .zfcalc{--zf-navy:#101B34;--zf-orange:#E8663D;--zf-soft:#FDF0EB;--zf-line:#E4E7EC;--zf-muted:#6B7280;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.6;color:var(--zf-navy);direction:rtl;text-align:right;padding:34px 16px 30px}
 .zfcalc *{box-sizing:border-box;margin:0;padding:0}

@@ -97,7 +97,16 @@ function mfFallback(){
   nosticky=true; mf.classList.add('nosticky'); mf.style.height=''; inn.style.cssText=''; 
   if(nn) nn.style.display='none';
 }
+var mfNative=false;
+(function(){
+  if(!mf||!(W.CSS&&CSS.supports&&CSS.supports('overflow-x','clip'))) return;
+  [DE,document.body].forEach(function(e){ if(/hidden/.test(getComputedStyle(e).overflowX)) e.style.setProperty('overflow-x','clip','important'); });
+  var ok=true, e=mf.parentElement;
+  while(e){ var cs=getComputedStyle(e); if(/hidden|auto|scroll/.test(cs.overflowX+' '+cs.overflowY)){ ok=false; break; } e=e.parentElement; }
+  mfNative=ok;
+})();
 function mfPin(off){
+  if(mfNative){ var t=inn.style; if(t.position!=='sticky'){ t.position='sticky'; t.top='0'; t.transform=''; t.left=''; t.right=''; t.width=''; t.bottom=''; } return; }
   var st=inn.style; st.position='absolute'; st.left='0'; st.right='0'; st.width='auto'; st.bottom='auto';
   st.top='0'; st.transform='translate3d(0,'+off+'px,0)';
 }
@@ -110,6 +119,7 @@ function tick(){
     var H=W.innerHeight, r=mf.getBoundingClientRect(), span=mf.offsetHeight-H;
     if(!nosticky){
       mfPin(Math.round(Math.min(Math.max(-r.top,0),Math.max(span,0))));
+      if(mfNative&&r.top<-60&&r.bottom>H+60){ var it=inn.getBoundingClientRect().top; if(Math.abs(it)>30){ mfNative=false; mfPin(Math.round(Math.min(Math.max(-r.top,0),Math.max(span,0)))); } }
     }
     var p, k;
     if(!nosticky){ p=Math.min(1,Math.max(0,-r.top/span)); k=Math.min(ls.length,Math.floor(p*ls.length*1.15+(p>0.02?1:0))); }

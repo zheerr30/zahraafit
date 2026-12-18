@@ -83,6 +83,13 @@ var bar=$('#buybar'); if(bar) layer.appendChild(bar);
 document.body.appendChild(layer);
 var pbar=prog.firstChild;
 
+
+/* image fallback: if the CDN drops an image, load it straight from GitHub */
+var JD=/https:\/\/cdn\.jsdelivr\.net\/gh\/zheerr30\/zahraafit@([0-9a-f]+)\//;
+function zfFix(img){ if(!img||img.__zfx) return; var m=(img.getAttribute('src')||'').match(JD); if(!m) return; img.__zfx=1; img.src=img.getAttribute('src').replace(JD,'https://raw.githubusercontent.com/zheerr30/zahraafit/'+m[1]+'/'); }
+document.addEventListener('error',function(e){ var t=e.target; if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.zfx')) zfFix(t); },true);
+function zfScan(){ $$('.zfx img').forEach(function(i){ if(i.complete&&i.naturalWidth===0&&i.getAttribute('loading')!=='lazy') zfFix(i); }); }
+zfScan(); setTimeout(zfScan,2500); W.addEventListener('load',zfScan);
 /* manifesto */
 var mf=$('#zmf'), inn=mf&&$('.mf-in',mf), ls=mf?$$('.mf-l',mf):[], nn=mf&&$('[data-mfn]',mf), nosticky=false;
 function mfSize(){ if(!mf||nosticky) return; var H=W.innerHeight; mf.style.height=(H*3.2)+'px'; inn.style.height=H+'px'; }

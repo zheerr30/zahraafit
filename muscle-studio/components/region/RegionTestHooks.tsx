@@ -123,6 +123,23 @@ export function RegionTestHooks() {
         const v = cam.view?.enabled ? [Math.round(cam.view.offsetX), Math.round(cam.view.offsetY)] : [0, 0];
         return [...cam.position.toArray().map((x) => +x.toFixed(4)), ...v];
       },
+      /** Where the camera is and what it looks at (for scripted camera moves: tools/video.cjs). */
+      cameraPose() {
+        const c = regionBridge.controls;
+        if (!c) return null;
+        const p = c.getPosition(new Vector3()), t = c.getTarget(new Vector3());
+        return { position: p.toArray(), target: t.toArray() };
+      },
+      /** Put the camera at `position` looking at `target`, at once (no transition). */
+      setCameraPose(position: [number, number, number], target: [number, number, number]) {
+        const c = regionBridge.controls;
+        if (!c) return false;
+        void c.setLookAt(position[0], position[1], position[2], target[0], target[1], target[2], false);
+        regionBridge.invalidate?.();
+        return true;
+      },
+      /** Resolves once the view has been drawn again (it is drawn on the next display frame; the one after has it on screen). */
+      nextFrame: () => new Promise<void>((done) => { regionBridge.invalidate?.(); requestAnimationFrame(() => requestAnimationFrame(() => done())); }),
       /** The viewer store, for scripted states in visual checks. */
       store: backStore,
     };

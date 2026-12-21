@@ -7,6 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>خريطة جسمك · زهراء فت</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
 <meta name="claude:search" content="Interactive Arabic fitness planner app prototype. You tap muscles on a body map to color what you trained each week, track training days and water, earn points through level quests, unlock a reward, see a 52-week year map, roll a workout die and make a shareable weekly card. Mobile-first, navy and orange, like a gamified workout tracker.">
 <style>
 @font-face{font-family:P;font-weight:400;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2)}
@@ -155,6 +158,8 @@ input{font:inherit}
 .toast b{color:var(--o)}
 canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:55}
 .share img{width:100%;border-radius:18px;margin-top:12px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.inst{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));max-width:456px;margin:0 auto;background:var(--n);color:#fff;border-radius:18px;padding:14px 16px;display:none;gap:12px;align-items:center;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:13px;line-height:1.6}
+.inst.on{display:flex}.inst img{width:42px;height:42px;border-radius:10px;flex:none}.inst b{color:var(--o)}.inst .x{margin-right:auto;font-size:18px;opacity:.6;padding:4px 8px;color:#fff}.inst .go{background:var(--o);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
 .demo{font-size:11px;color:var(--m);text-align:center;margin-top:6px}
 </style>
 </head>
@@ -257,6 +262,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:55}
   <button class="btn o" id="startBtn">يلا نبدأ</button>
 </div>
 <div class="toast" id="toast"></div>
+<div class="inst" id="inst"><img src="icons/icon-192.png" alt=""><div id="instTx"></div><button class="go" id="instGo" hidden>ثبّت</button><button class="x" id="instX" aria-label="إغلاق">×</button></div>
 
 <script>
 (function(){
@@ -499,6 +505,17 @@ function onb(){
   $('#onb').classList.add('on');
 }
 renderAll(); if(!S.started) onb();
+
+/* ---------- install as app ---------- */
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let deferred=null;
+function showInst(html,btn){if(standalone||S.instHidden)return;$('#instTx').innerHTML=html;$('#instGo').hidden=!btn;$('#inst').classList.add('on')}
+$('#instX').onclick=()=>{S.instHidden=true;save();$('#inst').classList.remove('on')};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;setTimeout(()=>showInst('ثبّت <b>خريطة جسمك</b> على جوالك وافتحه مثل أي تطبيق.',true),1500)});
+$('#instGo').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('#inst').classList.remove('on')};
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+if(ios&&S.started) setTimeout(()=>showInst('احفظه على شاشتك: اضغط <b>زر المشاركة</b> تحت ثم <b>«إضافة إلى الشاشة الرئيسية»</b>.'),2500);
 })();
 </script>
 </body>

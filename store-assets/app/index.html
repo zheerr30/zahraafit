@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>خريطة جسمك · زهراء فت</title>
+<meta name="claude:search" content="Interactive Arabic fitness planner app prototype. You tap muscles on a body map to color what you trained each week, track training days and water, earn points through level quests, unlock a reward, see a 52-week year map, roll a workout die and make a shareable weekly card. Mobile-first, navy and orange, like a gamified workout tracker.">
 <style>
 @font-face{font-family:P;font-weight:400;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2)}
 @font-face{font-family:P;font-weight:500;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2)}
@@ -276,7 +277,7 @@ const GOALS=['نزول وزن','بناء عضل','شد وتنسيق','لياقة
 let S=load();
 function blank(){return {name:'',goal:'',week:1,side:'front',weeks:{},quests:{},water:0,waterDay:'',b1:'',b2:'',unlocked:false,started:false}}
 function load(){try{return Object.assign(blank(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return blank()}}
-function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function W(n){n=n||S.week;return S.weeks[n]||(S.weeks[n]={m:{},d:[]})}
 
 /* ---------- body svg ---------- */
@@ -413,7 +414,7 @@ function reward(){
    <div class="demo">الفيديو والكود هنا تجريبيين</div>
    <button class="btn o" id="nextLv">افتح المستوى ٢ ←</button>`;
   $('#modal').classList.add('on');
-  $('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText('LEVEL1-5');toast('انـنسخ الكود ✓')};
+  $('#cp').onclick=()=>{try{navigator.clipboard.writeText('LEVEL1-5').then(()=>toast('انـنسخ الكود ✓'),()=>toast('ما قدرت أنسخ، اكتبه يدويًا'))}catch(e){toast('ما قدرت أنسخ، اكتبه يدويًا')}};
   $('#nextLv').onclick=()=>{$('#modal').classList.remove('on');toast('المستوى ٢ «الثبات» <b>انفتح</b>')};
 }
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')});
@@ -433,7 +434,8 @@ const PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[25,25],[50,50],[75,75]],4:[[28,2
 let dice={rolls:[],t0:0,iv:0};
 function openTool(k){
   const box=$('#toolBox');
-  if(k==='reset'){if(confirm('تبي تمسح كل التجربة وتبدأ من جديد؟')){localStorage.removeItem(KEY);location.reload()}return}
+  if(k==='reset'){box.innerHTML=`<div class="card" style="text-align:center"><h2 style="justify-content:center">تبي تبدأ من جديد؟</h2><div class="hint">بينمسح كل اللي لونته ونقاطك.</div><button class="btn o" id="rsY">إيه امسح</button><button class="btn ghost" id="rsN">لا</button></div>`;
+    $('#rsY').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};$('#rsN').onclick=()=>{box.innerHTML=''};return}
   clearInterval(dice.iv);
   if(k==='dice'){dice={rolls:[],t0:0,iv:0};
     box.innerHTML=`<div class="card" style="text-align:center"><h2 style="justify-content:center">ارمِ الزهر</h2><div class="hint">٨ رميات. سوِّ التمرين اللي يطلع لك، والمؤقت يحسب.</div>
@@ -484,9 +486,7 @@ $('#shareBtn').onclick=async()=>{
   x.textAlign='center';x.font='500 30px P';x.fillStyle='rgba(255,255,255,.6)';x.fillText('من قدام',770,1140);x.fillText('من ورا',310,1140);
   x.fillStyle='#E8602C';x.font='700 40px P';x.fillText('خريطة جسمك · زهراء فت',540,1260);
   const url=c.toDataURL('image/png');
-  $('#shareBox').innerHTML=`<img src="${url}" alt="بطاقة الأسبوع"><button class="btn" id="dl">حفظ الصورة</button>`;
-  $('#dl').onclick=async()=>{const bl=await (await fetch(url)).blob();const file=new File([bl],'week.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]});else{const a=document.createElement('a');a.href=url;a.download='khareetat-jismak.png';a.click()}};
+  $('#shareBox').innerHTML=`<img src="${url}" alt="بطاقة الأسبوع"><div class="demo" style="font-size:13px;margin-top:10px">اضغط مطولًا على الصورة واحفظها، وبعدها انشرها.</div>`;
   $('#shareBox').scrollIntoView({behavior:'smooth'});
 };
 

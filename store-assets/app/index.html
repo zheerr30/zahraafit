@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#101B34">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>خريطة جسمك · زهراء فت</title>
+<style>
+@font-face{font-family:P;font-weight:400;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2)}
+:root{--n:#101B34;--n2:#1B2A52;--o:#E8602C;--o1:#FBC9B3;--o2:#F28A5F;--s:#FDF0EB;--l:#E4E7EC;--m:#6B7280;--bg:#F4F5F7;--ok:#1F7A3F}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:P,system-ui,sans-serif;background:var(--bg);color:var(--n);overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit}
+.app{max-width:480px;margin:0 auto;min-height:100%;padding-bottom:92px;position:relative}
+.top{background:var(--n);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 20px 26px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.top .hi{font-size:13px;opacity:.7}
+.top h1{font-size:22px;font-weight:700;margin-top:2px}
+.top .rings{position:absolute;left:-60px;top:-60px;width:220px;height:220px;opacity:.35}
+.lv{display:flex;align-items:center;gap:14px;margin-top:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:12px 14px}
+.ring{width:64px;height:64px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px}
+.lv .k{font-size:12px;color:var(--o);font-weight:700}
+.lv .nm{font-size:18px;font-weight:700}
+.lv .sub{font-size:12px;opacity:.7}
+.streak{margin-right:auto;text-align:center;font-size:11px;opacity:.85}
+.streak b{display:block;font-size:20px;color:var(--o)}
+.wrap{padding:16px}
+.card{background:#fff;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(16,27,52,.04)}
+.card h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card h2:before{content:"";width:5px;height:16px;border-radius:3px;background:var(--o)}
+.card .hint{font-size:12px;color:var(--m);margin-top:4px}
+.wkbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.wkbar button{width:34px;height:34px;border-radius:50%;background:var(--bg);font-size:16px}
+.wkbar .t{font-weight:700;font-size:15px;text-align:center}
+.wkbar .t small{display:block;font-size:11px;color:var(--m);font-weight:400}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;margin:10px 0 4px}
+.seg button{flex:1;padding:8px;border-radius:10px;font-size:13px;color:var(--m)}
+.seg button.on{background:#fff;color:var(--n);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.body{display:flex;justify-content:center;padding:6px 0}
+.body svg{width:220px;height:auto;touch-action:manipulation}
+.mus{fill:#fff;stroke:var(--n);stroke-width:.5;stroke-linejoin:round;cursor:pointer;transition:fill .25s}
+.mus.l1{fill:var(--o1)}.mus.l2{fill:var(--o2)}.mus.l3{fill:var(--o)}
+.mus.flash{animation:fl .5s}
+@keyframes fl{50%{transform-origin:center;opacity:.5}}
+.legend{display:flex;gap:12px;justify-content:center;font-size:11px;color:var(--m)}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;border:1px solid var(--n);vertical-align:middle;margin-left:4px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.days button{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--l);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.days button.on{background:var(--n);border-color:var(--n);color:#fff}
+.days button.on:after{content:"✓";font-size:13px;color:var(--o)}
+.bal{margin-top:10px}
+.bal .bar{height:14px;border-radius:10px;background:var(--bg);position:relative;overflow:hidden}
+.bal .fill{position:absolute;top:0;bottom:0;right:0;background:linear-gradient(90deg,var(--o),var(--o2));border-radius:10px;transition:width .4s}
+.bal .mid{position:absolute;top:-3px;bottom:-3px;left:50%;width:2px;background:var(--n)}
+.bal .row{display:flex;justify-content:space-between;font-size:12px;color:var(--m);margin-top:6px}
+.bal .msg{font-size:13px;font-weight:500;margin-top:8px}
+.water{display:flex;gap:6px;margin-top:10px}
+.water button{flex:1;height:36px;border:1.5px solid var(--n);border-top-width:3px;border-radius:0 0 8px 8px;position:relative;overflow:hidden}
+.water button.on:before{content:"";position:absolute;inset:30% 0 0;background:#7CC3F0}
+.quest{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--l)}
+.quest:last-child{border:0}
+.quest .ck{width:26px;height:26px;border-radius:8px;border:2px solid var(--n);flex:none;display:flex;align-items:center;justify-content:center;transition:.2s}
+.quest.done .ck{background:var(--o);border-color:var(--o);color:#fff}
+.quest.done .ck:after{content:"✓";font-weight:700}
+.quest .tx{font-size:14px;flex:1;line-height:1.5}
+.quest .tx small{display:block;color:var(--m);font-size:11px}
+.quest.done .tx{color:var(--m);text-decoration:line-through}
+.quest em{font-style:normal;color:var(--o);font-weight:700;font-size:13px;white-space:nowrap}
+.auto{font-size:10px;background:var(--s);color:var(--o);border-radius:6px;padding:1px 6px;margin-right:4px}
+.boss{background:var(--n);color:#fff;border-radius:20px;padding:16px;margin-bottom:14px}
+.boss small{color:var(--o);font-weight:700;font-size:12px}
+.boss .t{font-size:18px;font-weight:700;margin:2px 0 10px}
+.boss .in{display:flex;gap:10px}
+.boss label{flex:1;font-size:11px;opacity:.8}
+.boss input{width:100%;margin-top:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#fff;padding:10px;font-size:16px;text-align:center}
+.boss .diff{margin-top:10px;font-size:13px;color:var(--o2);min-height:18px}
+.map svg{width:100%;height:auto}
+.map .wk{cursor:pointer}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--l);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+.tabs .in{display:flex;max-width:480px;width:100%}
+.tabs button{flex:1;padding:10px 0 12px;font-size:11px;color:var(--m);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs button svg{width:22px;height:22px}
+.tabs button.on{color:var(--o);font-weight:700}
+.scr{display:none}.scr.on{display:block;animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.sheet{position:fixed;inset:0;background:rgba(16,27,52,.45);display:none;align-items:flex-end;justify-content:center;z-index:40}
+.sheet.on{display:flex}
+.sheet .pn{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:.5}}
+.sheet h3{font-size:18px;font-weight:700}
+.sheet .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.sheet .opts button{border-radius:16px;padding:14px 6px;border:2px solid var(--l);font-size:13px}
+.sheet .opts button b{display:block;font-size:18px}
+.sheet .opts button.l1{background:var(--o1);border-color:var(--o1)}
+.sheet .opts button.l2{background:var(--o2);border-color:var(--o2);color:#fff}
+.sheet .opts button.l3{background:var(--o);border-color:var(--o);color:#fff}
+.sheet .clr{width:100%;margin-top:10px;padding:12px;border-radius:14px;background:var(--bg);font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(11,19,40,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.modal.on{display:flex}
+.modal .pn{background:#fff;border-radius:26px;padding:24px 20px;text-align:center;max-width:380px;width:100%;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.modal .badge{width:96px;height:96px;margin:0 auto;border-radius:50%;background:var(--s);display:flex;align-items:center;justify-content:center}
+.modal .badge svg{width:52px;height:52px}
+.modal h3{font-size:22px;font-weight:700;margin-top:12px}
+.modal p{font-size:14px;color:var(--m);margin-top:6px;line-height:1.7}
+.video{margin-top:14px;border-radius:16px;background:var(--n);height:170px;display:flex;align-items:center;justify-content:center;color:#fff;flex-direction:column;gap:6px;font-size:13px}
+.video .play{width:52px;height:52px;border-radius:50%;background:var(--o);display:flex;align-items:center;justify-content:center;font-size:20px}
+.code{margin-top:12px;border:2px dashed var(--o);border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:space-between}
+.code b{font-size:18px;letter-spacing:1px;direction:ltr}
+.code button{background:var(--o);color:#fff;border-radius:10px;padding:6px 12px;font-size:13px}
+.btn{display:block;width:100%;background:var(--n);color:#fff;border-radius:16px;padding:14px;font-weight:700;font-size:15px;margin-top:14px}
+.btn.o{background:var(--o)}
+.btn.ghost{background:var(--bg);color:var(--n)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool{background:#fff;border-radius:20px;padding:16px;text-align:right;box-shadow:0 2px 10px rgba(16,27,52,.04)}
+.tool .ic{font-size:26px}
+.tool b{display:block;font-size:15px;margin-top:6px}
+.tool span{font-size:12px;color:var(--m)}
+.die{width:120px;height:120px;margin:10px auto;border-radius:26px;border:3px solid var(--n);position:relative;background:#fff}
+.die.roll{animation:rl .6s}
+@keyframes rl{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(.8)}100%{transform:rotate(360deg) scale(1)}}
+.die i{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--o);transform:translate(-50%,-50%)}
+.mv{font-size:22px;font-weight:700}
+.rolls{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.rolls span{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--l);display:flex;align-items:center;justify-content:center;font-size:12px}
+.rolls span.on{background:var(--o);border-color:var(--o);color:#fff}
+.timer{font-size:34px;font-weight:700;margin-top:8px;direction:ltr}
+.rc{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;border:2px dashed var(--l)}
+.rc .h{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.rc ol{padding-right:20px;margin-top:8px;font-size:14px;line-height:1.9;color:#374151}
+.path .opt{display:block;width:100%;text-align:right;border:2px solid var(--l);border-radius:16px;padding:14px;margin-top:10px}
+.path .opt b{display:block;font-size:15px}
+.path .opt span{font-size:13px;color:var(--m)}
+.path .opt.sel{border-color:var(--o);background:var(--s)}
+.onb{position:fixed;inset:0;background:var(--n);color:#fff;z-index:60;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 40px) 24px 30px;overflow:hidden}
+.onb.on{display:flex}
+.onb h1{font-size:40px;line-height:1.1;font-weight:700;margin-top:auto}
+.onb h1 b{color:var(--o)}
+.onb p{opacity:.8;margin-top:10px;line-height:1.8;font-size:15px}
+.onb input{margin-top:22px;width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:16px}
+.onb .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.onb .chips button{border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:8px 14px;font-size:13px;color:#fff}
+.onb .chips button.on{background:var(--o);border-color:var(--o)}
+.onb svg.bg{position:absolute;top:calc(env(safe-area-inset-top) + 30px);left:22px;width:130px;opacity:.95;pointer-events:none}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 14px);left:50%;transform:translate(-50%,-80px);background:var(--n);color:#fff;border-radius:14px;padding:10px 16px;font-size:13px;z-index:70;transition:transform .3s;white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+.toast b{color:var(--o)}
+canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:55}
+.share img{width:100%;border-radius:18px;margin-top:12px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.demo{font-size:11px;color:var(--m);text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- HOME -->
+  <section class="scr on" id="s-home">
+    <div class="top">
+      <svg class="rings" viewBox="0 0 120 120"><g fill="none" stroke="#E8602C" stroke-width=".6"><circle cx="60" cy="60" r="20"/><circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="48"/></g></svg>
+      <div class="hi" id="hello">هلا</div>
+      <h1>خريطة جسمك</h1>
+      <div class="lv">
+        <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3.4"/><circle id="ringArc" cx="18" cy="18" r="15.5" fill="none" stroke="#E8602C" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100"/></svg><b id="ptsTxt">٠</b></div>
+        <div><div class="k" id="lvK">المستوى ١ من ١٢</div><div class="nm" id="lvName">الأساس</div><div class="sub" id="lvSub">٠ من ١٠٠ نقطة</div></div>
+        <div class="streak"><b id="streak">٠</b>أسابيع ورا بعض</div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="card">
+        <div class="wkbar"><button id="wkPrev">›</button><div class="t" id="wkT">الأسبوع ١<small>المستوى ١</small></div><button id="wkNext">‹</button></div>
+        <h2>لوّن اللي تمرنته</h2>
+        <div class="hint">اضغط على العضلة واختار كم مجموعة سويت لها.</div>
+        <div class="seg"><button class="on" data-side="front">من قدام</button><button data-side="back">من ورا</button></div>
+        <div class="body" id="bodyBox"></div>
+        <div class="legend"><span><i style="background:var(--o1)"></i>١–٤</span><span><i style="background:var(--o2)"></i>٥–٩</span><span><i style="background:var(--o)"></i>١٠+</span></div>
+      </div>
+      <div class="card">
+        <h2>ميزان الدفع والسحب</h2>
+        <div class="hint">ينحسب لحاله من العضلات اللي لونتها.</div>
+        <div class="bal"><div class="bar"><div class="fill" id="balFill" style="width:0"></div><div class="mid"></div></div>
+        <div class="row"><span id="pushN">دفع ٠</span><span id="pullN">سحب ٠</span></div><div class="msg" id="balMsg">لوّن عضلاتك عشان يطلع الميزان</div></div>
+      </div>
+      <div class="card">
+        <h2>أيام التمرين</h2>
+        <div class="days" id="days"></div>
+      </div>
+      <div class="card">
+        <h2>الماء اليوم</h2>
+        <div class="water" id="water"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTS -->
+  <section class="scr" id="s-quests">
+    <div class="top"><div class="hi">المستوى ١ من ١٢</div><h1>مهمات الأساس</h1></div>
+    <div class="wrap">
+      <div class="card"><h2>المهمات</h2><div class="hint">اجمع ١٠٠ نقطة وتنفتح جائزتك.</div><div id="questList"></div></div>
+      <div class="boss"><small>تحدي نهاية المستوى</small><div class="t">٥٠ سكوات بدون توقف</div>
+        <div class="in"><label>أول يوم<input id="b1" inputmode="numeric" placeholder="–"></label><label>آخر يوم<input id="b2" inputmode="numeric" placeholder="–"></label></div>
+        <div class="diff" id="bDiff"></div></div>
+      <button class="btn ghost" id="goPath">اختر طريقك ←</button>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="scr" id="s-map">
+    <div class="top"><div class="hi">٥٢ أسبوع · ١٢ مستوى</div><h1>خريطة السنة</h1></div>
+    <div class="wrap"><div class="card map"><div class="hint" style="margin-bottom:6px">كل أسبوع تتمرن فيه ٣ أيام يتلون لحاله.</div><div id="mapBox"></div>
+    <div class="legend" style="margin-top:8px"><span><i style="background:var(--o)"></i>كامل</span><span><i style="background:var(--o1)"></i>ناقص</span><span><i></i>جاي</span></div></div>
+    <button class="btn o" id="shareBtn">طلع بطاقة أسبوعي للمشاركة</button>
+    <div class="share" id="shareBox"></div></div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="scr" id="s-tools">
+    <div class="top"><div class="hi">لما تحتاجها</div><h1>الأدوات</h1></div>
+    <div class="wrap">
+      <div class="tools">
+        <button class="tool" data-open="dice"><div class="ic">🎲</div><b>ارمِ الزهر</b><span>تمرين عشوائي بمؤقت</span></button>
+        <button class="tool" data-open="cards"><div class="ic">🆘</div><b>بطاقات الطوارئ</b><span>لما الخطة تخرب</span></button>
+        <button class="tool" data-open="path"><div class="ic">🧭</div><b>اختر طريقك</b><span>وش الخطوة الجاية؟</span></button>
+        <button class="tool" data-open="reset"><div class="ic">↺</div><b>ابدأ من جديد</b><span>يمسح التجربة</span></button>
+      </div>
+      <div id="toolBox" style="margin-top:14px"></div>
+    </div>
+  </section>
+</div>
+
+<nav class="tabs"><div class="in">
+  <button class="on" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2.6"/><path d="M7 9h10l-1.5 6h-7z M9.5 15l-1 6 M14.5 15l1 6"/></svg>جسمي</button>
+  <button data-tab="quests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></svg>المهمات</button>
+  <button data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg>الخريطة</button>
+  <button data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>الأدوات</button>
+</div></nav>
+
+<div class="sheet" id="sheet"><div class="pn">
+  <h3 id="shT">الصدر</h3><div class="hint" id="shSub" style="font-size:13px;color:var(--m);margin-top:4px">كم مجموعة سويت هالأسبوع؟</div>
+  <div class="opts"><button class="l1" data-l="1"><b>١–٤</b>مجموعات</button><button class="l2" data-l="2"><b>٥–٩</b>مجموعات</button><button class="l3" data-l="3"><b>١٠+</b>مجموعات</button></div>
+  <button class="clr" data-l="0">ما تمرنتها</button>
+</div></div>
+
+<div class="modal" id="modal"><div class="pn" id="modalPn"></div></div>
+<div class="onb" id="onb">
+  <svg class="bg" id="onbBody" viewBox="0 0 68 136"></svg>
+  <h1>خريطة<br><b>جسمك</b></h1>
+  <p>سنة كاملة، ١٢ مستوى، و٥٢ أسبوع.<br>كل عضلة تمرنها تتلون، وكل مستوى يفتح لك جائزة.</p>
+  <input id="nameIn" placeholder="وش اسمك؟">
+  <div class="chips" id="goalChips"></div>
+  <button class="btn o" id="startBtn">يلا نبدأ</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const AR='٠١٢٣٤٥٦٧٨٩'; const ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='zf-map-v1';
+const MUS={chest:['الصدر','push'],delts:['الكتف','push'],triceps:['الترايسبس','push'],quads:['الفخذ الأمامي','push'],
+  lats:['الظهر العريض','pull'],traps:['الترابيس','pull'],biceps:['البايسبس','pull'],lowback:['أسفل الظهر','pull'],glutes:['المؤخرة','pull'],hams:['الفخذ الخلفي','pull'],
+  abs:['البطن','core'],obliques:['الخواصر','core'],forearms:['الساعد','core'],calves:['السمانة','core']};
+const QUESTS=[
+  {id:'q1',t:'تمرن ٣ أيام كل أسبوع لمدة ٤ أسابيع',p:40,auto:true},
+  {id:'q2',t:'اشرب ٨ أكواب ماء ٢٠ يوم',p:20},
+  {id:'q3',t:'صوّر نفسك أول المستوى بنفس المكان والإضاءة',p:10},
+  {id:'q4',t:'لوّن ٨ عضلات مختلفة في أسبوع واحد',p:10,auto:true},
+  {id:'q5',t:'نم ٧ ساعات ١٥ ليلة',p:20}];
+const DAYS=['سبت','أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة'];
+const GOALS=['نزول وزن','بناء عضل','شد وتنسيق','لياقة','صحة عامة'];
+let S=load();
+function blank(){return {name:'',goal:'',week:1,side:'front',weeks:{},quests:{},water:0,waterDay:'',b1:'',b2:'',unlocked:false,started:false}}
+function load(){try{return Object.assign(blank(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function W(n){n=n||S.week;return S.weeks[n]||(S.weeks[n]={m:{},d:[]})}
+
+/* ---------- body svg ---------- */
+function bodySVG(side,s,cls){
+  s=s||1.18; const cx=34, top=4;
+  const P=(x,y)=>`${(cx+x*s).toFixed(1)},${(top+y*s).toFixed(1)}`;
+  const el=(m,x,y,rx,ry)=>`<ellipse class="${cls||'mus'}" data-m="${m}" cx="${(cx+x*s).toFixed(1)}" cy="${(top+y*s).toFixed(1)}" rx="${(rx*s).toFixed(1)}" ry="${(ry*s).toFixed(1)}"/>`;
+  const rr=(m,x,y,w,h,r)=>`<rect class="${cls||'mus'}" data-m="${m}" x="${(cx+x*s).toFixed(1)}" y="${(top+y*s).toFixed(1)}" width="${(w*s).toFixed(1)}" height="${(h*s).toFixed(1)}" rx="${(r*s).toFixed(1)}"/>`;
+  const pg=(m,...pts)=>`<polygon class="${cls||'mus'}" data-m="${m}" points="${pts.map(p=>P(...p)).join(' ')}"/>`;
+  const head=`<ellipse cx="${cx}" cy="${(top+7*s).toFixed(1)}" rx="${(6*s).toFixed(1)}" ry="${(7.5*s).toFixed(1)}" fill="#fff" stroke="#101B34" stroke-width=".5"/>`;
+  let g=[head];
+  if(side==='front'){
+    g.push(pg('traps',[-4,15],[-14,20],[-4,21]),pg('traps',[4,15],[14,20],[4,21]));
+    g.push(el('delts',-17,25,5,5.5),el('delts',17,25,5,5.5));
+    g.push(rr('chest',-12.5,21.5,12,11,3),rr('chest',.5,21.5,12,11,3));
+    for(let r=0;r<3;r++) for(const c of[-6.5,.5]) g.push(rr('abs',c,34+r*6.3,6,5.6,1.6));
+    g.push(pg('obliques',[-12.5,34],[-7.5,34],[-7.5,53],[-11,51]),pg('obliques',[12.5,34],[7.5,34],[7.5,53],[11,51]));
+    g.push(el('biceps',-20,37,3.6,7),el('biceps',20,37,3.6,7));
+    g.push(el('forearms',-22,53,3,8),el('forearms',22,53,3,8));
+    g.push(`<polygon points="${[[-11,55],[0,57],[11,55],[0,62]].map(p=>P(...p)).join(' ')}" fill="#fff" stroke="#101B34" stroke-width=".5"/>`);
+    g.push(rr('quads',-12,61,11,26,5),rr('quads',1,61,11,26,5));
+    g.push(el('calves',-7,98,4.2,9),el('calves',7,98,4.2,9));
+  }else{
+    g.push(pg('traps',[0,14],[-14,20],[0,34],[14,20]));
+    g.push(el('delts',-17,25,5,5.5),el('delts',17,25,5,5.5));
+    g.push(pg('lats',[-12,24],[-1,34],[-1,46],[-9,44]),pg('lats',[12,24],[1,34],[1,46],[9,44]));
+    g.push(rr('lowback',-8.5,46,17,8,2.5));
+    g.push(el('triceps',-20,37,3.6,7),el('triceps',20,37,3.6,7));
+    g.push(el('forearms',-22,53,3,8),el('forearms',22,53,3,8));
+    g.push(el('glutes',-6,61,6.3,6),el('glutes',6,61,6.3,6));
+    g.push(rr('hams',-12,68,11,20,5),rr('hams',1,68,11,20,5));
+    g.push(el('calves',-7,98,4.6,9.5),el('calves',7,98,4.6,9.5));
+  }
+  return g.join('');
+}
+function paint(root,m){root.querySelectorAll('[data-m]').forEach(e=>{const l=m[e.dataset.m]||0;e.classList.remove('l1','l2','l3');if(l)e.classList.add('l'+l)})}
+
+/* ---------- render ---------- */
+function renderBody(){
+  $('#bodyBox').innerHTML=`<svg viewBox="0 0 68 136">${bodySVG(S.side)}</svg>`;
+  paint($('#bodyBox'),W().m);
+  $$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.side===S.side));
+}
+function balance(){
+  let push=0,pull=0; const m=W().m;
+  for(const k in m){const t=MUS[k][1]; if(t==='push')push+=m[k]; if(t==='pull')pull+=m[k];}
+  $('#pushN').textContent='دفع '+ar(push); $('#pullN').textContent='سحب '+ar(pull);
+  const tot=push+pull; $('#balFill').style.width=tot?(pull/tot*100)+'%':'0';
+  $('#balMsg').textContent=!tot?'لوّن عضلاتك عشان يطلع الميزان':pull>=push?'ممتاز، السحب يساوي الدفع أو أكثر 👌':'زد تمارين السحب: ظهر، بايسبس، فخذ خلفي';
+  $('#balMsg').style.color=!tot?'':pull>=push?'var(--ok)':'var(--o)';
+}
+function renderDays(){
+  const d=W().d;
+  $('#days').innerHTML=DAYS.map((x,i)=>`<button data-d="${i}" class="${d.includes(i)?'on':''}">${x}</button>`).join('');
+}
+function renderWater(){
+  const today=new Date().toDateString(); if(S.waterDay!==today){S.waterDay=today;S.water=0}
+  $('#water').innerHTML=Array.from({length:8},(_,i)=>`<button data-w="${i}" class="${i<S.water?'on':''}"></button>`).join('');
+}
+function weekStatus(n){const w=S.weeks[n]; if(!w)return 0; const d=w.d.length; return d>=3?2:(d>0||Object.keys(w.m).length?1:0)}
+function autoQuests(){
+  let ok=0; for(let i=1;i<=4;i++) if(weekStatus(i)===2) ok++;
+  const q1=ok>=4, q4=Object.values(S.weeks).some(w=>Object.keys(w.m).length>=8);
+  return {q1,q4,q1n:ok};
+}
+function points(){const a=autoQuests();return QUESTS.reduce((s,q)=>s+((q.auto?a[q.id]:S.quests[q.id])?q.p:0),0)}
+function streak(){let s=0;for(let i=S.week;i>=1;i--){if(weekStatus(i)===2)s++;else if(i!==S.week)break}return s}
+function renderTop(){
+  const p=points();
+  $('#ringArc').setAttribute('stroke-dasharray',`${Math.min(p,100)} 100`);
+  $('#ptsTxt').textContent=ar(p); $('#lvSub').textContent=`${ar(p)} من ١٠٠ نقطة`;
+  $('#streak').textContent=ar(streak());
+  $('#hello').textContent=S.name?`هلا ${S.name} 👋`:'هلا 👋';
+  $('#wkT').innerHTML=`الأسبوع ${ar(S.week)}<small>المستوى ${ar(S.week<=5?1:2)}</small>`;
+  if(p>=100&&!S.unlocked){S.unlocked=true;save();setTimeout(reward,500)}
+}
+function renderQuests(){
+  const a=autoQuests();
+  $('#questList').innerHTML=QUESTS.map(q=>{
+    const done=q.auto?a[q.id]:S.quests[q.id];
+    const sub=q.id==='q1'?`<small>${ar(a.q1n)} من ٤ أسابيع</small>`:'';
+    return `<div class="quest ${done?'done':''}" data-q="${q.id}"><div class="ck"></div><div class="tx">${q.auto?'<span class="auto">تلقائي</span>':''}${q.t}${sub}</div><em>+${ar(q.p)}</em></div>`}).join('');
+  $('#b1').value=S.b1; $('#b2').value=S.b2; bossDiff();
+}
+function bossDiff(){const a=+S.b1,b=+S.b2;$('#bDiff').textContent=a&&b?(b>a?`تحسنت ${ar(b-a)} تكرار 🔥`:b===a?'نفس الرقم، كمّل':'عادي، جرب مرة ثانية الأسبوع الجاي'):''}
+function renderMap(){
+  const pts=[]; for(let i=0;i<52;i++){const r=Math.floor(i/8),k=i%8;const x=14+(r%2===0?(7-k)*15.3:k*15.3);const y=182-r*23.5-Math.sin(k/7*Math.PI)*3;pts.push([x*.97,y*.82])}
+  const camps=new Set([0,5,9,13,18,22,26,31,35,39,44,48]);
+  let h=`<svg viewBox="0 0 126 160"><path d="M${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L')}" fill="none" stroke="#E8602C" stroke-width="1.1" stroke-dasharray="1.6 1.6"/>`;
+  let lvl=0;
+  pts.forEach(([x,y],i)=>{const st=weekStatus(i+1),cur=i+1===S.week;
+    const f=st===2?'#E8602C':st===1?'#FBC9B3':'#fff';
+    if(camps.has(i)){lvl++;h+=`<g class="wk" data-w="${i+1}"><circle cx="${x}" cy="${y}" r="4.6" fill="${st?f:'#101B34'}" stroke="#101B34" stroke-width=".6"/><text x="${x}" y="${y+1.3}" font-size="3.4" fill="#fff" text-anchor="middle" font-weight="700">${ar(lvl)}</text></g>`}
+    else h+=`<g class="wk" data-w="${i+1}"><circle cx="${x}" cy="${y}" r="2.7" fill="${f}" stroke="${cur?'#E8602C':'#101B34'}" stroke-width="${cur?1:.4}"/><text x="${x}" y="${y+.9}" font-size="2" fill="${st===2?'#fff':'#9AA1AD'}" text-anchor="middle">${ar(i+1)}</text></g>`;
+    if(cur)h+=`<circle cx="${x}" cy="${y}" r="5.5" fill="none" stroke="#E8602C" stroke-width=".5"><animate attributeName="r" values="4;7;4" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1.6s" repeatCount="indefinite"/></circle>`;
+  });
+  const [sx,sy]=pts[51]; h+=`<g transform="translate(${sx-2},${sy-14})"><line x1="0" y1="0" x2="0" y2="12" stroke="#101B34" stroke-width=".6"/><polygon points="0,0 9,2.6 0,5.2" fill="#E8602C"/></g></svg>`;
+  $('#mapBox').innerHTML=h;
+}
+function renderAll(){renderBody();balance();renderDays();renderWater();renderTop();renderQuests();renderMap()}
+
+/* ---------- interactions ---------- */
+let curM=null;
+$('#bodyBox').addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(!t)return;curM=t.dataset.m;
+  $('#shT').textContent=MUS[curM][0]; $('#shSub').textContent=`الأسبوع ${ar(S.week)}: كم مجموعة سويت لها؟`; $('#sheet').classList.add('on')});
+$('#sheet').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(e.target.id==='sheet'){$('#sheet').classList.remove('on');return}if(!b)return;
+  const l=+b.dataset.l, m=W().m, before=Object.keys(m).length; if(l)m[curM]=l;else delete m[curM];
+  save();$('#sheet').classList.remove('on');renderBody();balance();renderTop();renderQuests();renderMap();
+  if(l&&Object.keys(m).length>before) toast(`+ ${MUS[curM][0]} · <b>${ar(Object.keys(m).length)}</b> عضلات هالأسبوع`)});
+$$('.seg button').forEach(b=>b.onclick=()=>{S.side=b.dataset.side;save();renderBody()});
+$('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=W().d,i=+b.dataset.d;const k=d.indexOf(i);k<0?d.push(i):d.splice(k,1);save();
+  const was=weekStatus(S.week);renderDays();renderTop();renderQuests();renderMap();if(d.length===3&&k<0)toast(`الأسبوع ${ar(S.week)} <b>اكتمل</b> ✓ تلوّن في الخريطة`)});
+$('#water').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const i=+b.dataset.w;S.water=S.water===i+1?i:i+1;save();renderWater();if(S.water===8)toast('٨ أكواب 💧 <b>كفو</b>')});
+$('#wkPrev').onclick=()=>{if(S.week>1){S.week--;save();renderAll()}};
+$('#wkNext').onclick=()=>{if(S.week<52){S.week++;save();renderAll()}};
+$('#questList').addEventListener('click',e=>{const r=e.target.closest('[data-q]');if(!r)return;const q=QUESTS.find(x=>x.id===r.dataset.q);
+  if(q.auto){toast('هذي تنحسب <b>لحالها</b> من تقدمك');return}
+  S.quests[q.id]=!S.quests[q.id];save();renderQuests();renderTop();if(S.quests[q.id])toast(`+${ar(q.p)} نقطة`)});
+['b1','b2'].forEach(k=>$('#'+k).addEventListener('input',e=>{S[k]=e.target.value.replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/\D/g,'');save();bossDiff()}));
+$$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function tab(t){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));$$('.scr').forEach(x=>x.classList.toggle('on',x.id==='s-'+t));window.scrollTo(0,0);if(t==='map')renderMap()}
+$('#mapBox').addEventListener('click',e=>{const g=e.target.closest('.wk');if(!g)return;S.week=+g.dataset.w;save();renderAll();tab('home')});
+$('#goPath').onclick=()=>{tab('tools');openTool('path')};
+
+function toast(h){const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1900)}
+
+/* ---------- reward ---------- */
+function reward(){
+  confetti();
+  $('#modalPn').innerHTML=`<div class="badge"><svg viewBox="0 0 26 26"><g fill="none" stroke="#E8602C" stroke-width="1.6" stroke-linecap="round"><path d="M3 20 L9 13 L13 16 L22 6"/><path d="M17 6 H22 V11"/></g></svg></div>
+   <h3>خلصت مستوى الأساس! 🎉</h3><p>جمعت ١٠٠ نقطة. هذي جائزتك:</p>
+   <div class="video"><div class="play">▶</div>رسالة من المدربة عن المستوى ٢</div>
+   <div class="code"><b>LEVEL1-5</b><button id="cp">انسخ</button></div>
+   <div class="demo">الفيديو والكود هنا تجريبيين</div>
+   <button class="btn o" id="nextLv">افتح المستوى ٢ ←</button>`;
+  $('#modal').classList.add('on');
+  $('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText('LEVEL1-5');toast('انـنسخ الكود ✓')};
+  $('#nextLv').onclick=()=>{$('#modal').classList.remove('on');toast('المستوى ٢ «الثبات» <b>انفتح</b>')};
+}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')});
+function confetti(){
+  const c=document.createElement('canvas');c.className='cf';document.body.appendChild(c);const x=c.getContext('2d');
+  const W_=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio;x.scale(devicePixelRatio,devicePixelRatio);
+  const cols=['#E8602C','#F28A5F','#FBC9B3','#101B34','#FFD166'];
+  const ps=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,s:Math.random()*7+4,c:cols[Math.random()*5|0],r:Math.random()*6,vr:(Math.random()-.5)*.3}));
+  let t=0;(function f(){x.clearRect(0,0,innerWidth,innerHeight);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+    if(++t<150)requestAnimationFrame(f);else c.remove()})();
+}
+
+/* ---------- tools ---------- */
+$$('[data-open]').forEach(b=>b.onclick=()=>openTool(b.dataset.open));
+const MOVES=[['سكوات','١٥ مرة'],['ضغط','١٠ مرات'],['لنجز','١٢ لكل رجل'],['بلانك','٤٠ ثانية'],['جسر المؤخرة','١٥ مرة'],['قفز نجمة','٣٠ مرة']];
+const PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[25,25],[50,50],[75,75]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[25,25],[75,25],[50,50],[25,75],[75,75]],6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]};
+let dice={rolls:[],t0:0,iv:0};
+function openTool(k){
+  const box=$('#toolBox');
+  if(k==='reset'){if(confirm('تبي تمسح كل التجربة وتبدأ من جديد؟')){localStorage.removeItem(KEY);location.reload()}return}
+  clearInterval(dice.iv);
+  if(k==='dice'){dice={rolls:[],t0:0,iv:0};
+    box.innerHTML=`<div class="card" style="text-align:center"><h2 style="justify-content:center">ارمِ الزهر</h2><div class="hint">٨ رميات. سوِّ التمرين اللي يطلع لك، والمؤقت يحسب.</div>
+    <div class="die" id="die"></div><div class="mv" id="mv">اضغط ارمِ</div><div class="hint" id="mvr"></div>
+    <div class="rolls" id="rolls">${'<span></span>'.repeat(8)}</div><div class="timer" id="tmr">00:00</div>
+    <button class="btn o" id="roll">ارمِ 🎲</button></div>`;
+    $('#roll').onclick=()=>{if(dice.rolls.length>=8)return;const n=1+Math.random()*6|0;dice.rolls.push(n);
+      if(!dice.t0){dice.t0=Date.now();dice.iv=setInterval(()=>{const tm=$('#tmr');if(!tm){clearInterval(dice.iv);return}const s=(Date.now()-dice.t0)/1000|0;tm.textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},250)}
+      const d=$('#die');d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');
+      d.innerHTML=PIPS[n].map(([x,y])=>`<i style="left:${x}%;top:${y}%"></i>`).join('');
+      $('#mv').textContent=MOVES[n-1][0];$('#mvr').textContent=MOVES[n-1][1];
+      $$('#rolls span').forEach((s,i)=>{s.classList.toggle('on',i<dice.rolls.length);s.textContent=i<dice.rolls.length?ar(dice.rolls[i]):''});
+      if(dice.rolls.length===8){$('#roll').textContent='خلصت! وقف المؤقت ⏱';$('#roll').onclick=()=>{clearInterval(dice.iv);toast('وقتك: <b>'+$('#tmr').textContent+'</b> · تحدى صديقك يكسره');confetti()}}};
+  }
+  if(k==='cards'){
+    const C=[['⏱','ما عندي وقت',['٢٠ سكوات','١٠ ضغط على الركبة','٣٠ ثانية بلانك','كرر ٣ مرات، خلصت في ١٠ دقايق']],['✈️','مسافر',['تمرن في الغرفة: ٣ جولات','مشي ٨٠٠٠ خطوة','اختار بروتين في كل وجبة','لا تعوض بعدين، كمّل عادي']],
+      ['🍽️','عزومة اليوم',['ابدأ بالبروتين والسلطة','نص الصحن خضار','حلا؟ قطعة وحدة بدون ذنب','بكرة ترجع لجدولك عادي']],['☁️','مالي خلق',['البس ملابس التمرين بس','تمرن ٥ دقايق، وبعدها قرر','غالبًا بتكمل','و٥ دقايق أحسن من صفر']]];
+    box.innerHTML=C.map(([i,t,xs])=>`<div class="rc"><div class="h"><span style="font-size:24px">${i}</span>${t}</div><ol>${xs.map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('');
+  }
+  if(k==='path'){
+    const n=Math.round(Object.values(S.weeks).reduce((s,w)=>s+w.d.length,0)/Math.max(1,Object.keys(S.weeks).length));
+    const pick=n<=1?0:n<=3?1:2;
+    const O=[['٠–١ يوم','صار شي ووقفت؟ عادي. خطة رجوع ٧ أيام.'],['٢–٣ أيام','ماشي صح. كمّل وافتح جائزتك.'],['٤ وأكثر','طاقتك عالية؟ جرب الطريق الصعب.']];
+    box.innerHTML=`<div class="card path"><h2>اختر طريقك</h2><div class="hint">حسبنا متوسط أيام تمرينك: <b>${ar(n)}</b> بالأسبوع. هذا اقتراحنا:</div>
+      ${O.map((o,i)=>`<button class="opt ${i===pick?'sel':''}" data-p="${i}"><b>${o[0]}${i===pick?' · مقترح لك':''}</b><span>${o[1]}</span></button>`).join('')}
+      <div class="hint" style="margin-top:12px" id="forgot"></div></div>`;
+    const all=Object.values(S.weeks).reduce((a,w)=>Object.assign(a,w.m),{});
+    const miss=Object.keys(MUS).filter(k=>!all[k]&&MUS[k][1]!=='core').map(k=>MUS[k][0]);
+    $('#forgot').innerHTML=miss.length?`🔍 عضلات ما لونتها ولا مرة: <b>${miss.slice(0,4).join('، ')}</b>. أضف لها تمرين الأسبوع الجاي.`:'✓ لونت كل العضلات الأساسية.';
+    $$('.path .opt').forEach(b=>b.onclick=()=>{$$('.path .opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');toast(['خطة الرجوع جاهزة','كمّل، أنت ماشي صح','الطريق الصعب انفتح 🔥'][+b.dataset.p])});
+  }
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- share card ---------- */
+$('#shareBtn').onclick=async()=>{
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  await document.fonts.ready;
+  x.fillStyle='#101B34';x.fillRect(0,0,1080,1350);
+  x.strokeStyle='rgba(232,96,44,.35)';x.lineWidth=2;[160,260,360].forEach(r=>{x.beginPath();x.arc(140,140,r,0,7);x.stroke()});
+  const svgs=['front','back'].map(sd=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 136" width="380" height="760"><style>.mus{fill:#fff;stroke:#101B34;stroke-width:.5}.l1{fill:#FBC9B3}.l2{fill:#F28A5F}.l3{fill:#E8602C}</style>${bodySVG(sd).replace(/class="mus" data-m="(\w+)"/g,(a,m)=>{const l=W().m[m];return l?`class="mus l${l}" data-m="${m}"`:a})}</svg>`);
+  const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
+  const [f,b]=await Promise.all(svgs.map(load));
+  x.fillStyle='rgba(255,255,255,.04)';x.beginPath();x.roundRect(60,300,960,860,40);x.fill();
+  x.drawImage(f,580,340,380,760);x.drawImage(b,120,340,380,760);
+  x.direction='rtl';x.textAlign='right';x.fillStyle='#fff';x.font='700 64px P';x.fillText(`الأسبوع ${ar(S.week)} على جسمي`,1000,150);
+  x.font='400 34px P';x.fillStyle='rgba(255,255,255,.75)';x.fillText(`${ar(Object.keys(W().m).length)} عضلات · ${ar(W().d.length)} أيام تمرين · المستوى ١`,1000,215);
+  x.textAlign='center';x.font='500 30px P';x.fillStyle='rgba(255,255,255,.6)';x.fillText('من قدام',770,1140);x.fillText('من ورا',310,1140);
+  x.fillStyle='#E8602C';x.font='700 40px P';x.fillText('خريطة جسمك · زهراء فت',540,1260);
+  const url=c.toDataURL('image/png');
+  $('#shareBox').innerHTML=`<img src="${url}" alt="بطاقة الأسبوع"><button class="btn" id="dl">حفظ الصورة</button>`;
+  $('#dl').onclick=async()=>{const bl=await (await fetch(url)).blob();const file=new File([bl],'week.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]});else{const a=document.createElement('a');a.href=url;a.download='khareetat-jismak.png';a.click()}};
+  $('#shareBox').scrollIntoView({behavior:'smooth'});
+};
+
+/* ---------- onboarding ---------- */
+function onb(){
+  $('#onbBody').innerHTML=bodySVG('front',1.18,'mus').replace(/class="mus"/g,'fill="none" stroke="#E8602C" stroke-width=".6"').replace(/fill="#fff" stroke="#101B34"/g,'fill="none" stroke="#E8602C"');
+  $('#goalChips').innerHTML=GOALS.map(g=>`<button>${g}</button>`).join('');
+  $('#goalChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#goalChips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.goal=b.textContent};
+  $('#startBtn').onclick=()=>{S.name=$('#nameIn').value.trim();S.started=true;save();$('#onb').classList.remove('on');renderAll();setTimeout(()=>toast('اضغط على أي عضلة وابدأ <b>تلوّن</b>'),400)};
+  $('#onb').classList.add('on');
+}
+renderAll(); if(!S.started) onb();
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 import { EXERCISES, type Equipment, type Exercise, type ExerciseType, type Level } from "@/data/exercises/exercises";
 import { UNIT_ALIAS } from "@/data/exercises/aliases";
 import { GROUP_BY_ID, groupsOfUnit, type MuscleView } from "@/data/exercises/groups";
+import { UNIT_TEXT } from "@/data/exercises/unit-text";
 import { normalizeSearchText } from "@/lib/anatomy/normalize";
 
 export interface ExerciseFilter {
@@ -85,6 +86,8 @@ export function viewOf(e: Exercise): MuscleView {
 
 /** Function line of a model unit (from its most specific exercise group). */
 export function functionOfUnit(unitId: string): string | null {
+  const own = UNIT_TEXT[unitId] ?? UNIT_TEXT[UNIT_ALIAS[unitId] ?? ""];
+  if (own) return own.fn;
   const gs = groupsOfUnit(unitId);
   return gs.length ? gs[gs.length - 1].fn : null;
 }

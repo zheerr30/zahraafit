@@ -211,6 +211,12 @@ describe("an exercise lights its muscles on the model", () => {
     expect(explainMuscle("zygomaticus-major-muscle", "head-neck").where).toContain("الوجه");
   });
 
+  it("a muscle in a shared group with its own job gets its own text (teres major is not the latissimus)", () => {
+    expect(describeMuscle("teres-major")).not.toBe(describeMuscle("latissimus-dorsi"));
+    for (const [a, b] of [["soleus-muscle", "medial-head-of-gastrocnemius"], ["rectus-femoris-muscle", "vastus-lateralis-muscle"], ["tensor-fasciae-latae", "gluteus-medius-muscle"], ["brachioradialis-muscle", "brachialis-muscle"], ["supraspinatus", "subscapularis"]])
+      expect(describeMuscle(a), a).not.toBe(describeMuscle(b));
+  });
+
   it("every muscle has a short, plain description", () => {
     const jargon = /إنسي|وحشي|تبعيد|أخمصي|ظهري|الحق|استلقاء الساعد|العضد\b/;
     for (const u of model.units.values()) {

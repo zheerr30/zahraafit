@@ -1,4 +1,6 @@
 import { groupsOfUnit } from "@/data/exercises/groups";
+import { UNIT_TEXT } from "@/data/exercises/unit-text";
+import { UNIT_ALIAS } from "@/data/exercises/aliases";
 
 /**
  * What a person sees about a muscle: where it is, what it does and which
@@ -61,6 +63,9 @@ const BY_REGION: Record<string, string> = {
 
 /** The explanation of a muscle of the model (always has an `about` sentence). */
 export function explainMuscle(unitId: string, region?: string): MuscleExplanation {
+  // A muscle with its own job inside a shared group (teres major beside the latissimus, …).
+  const own = UNIT_TEXT[unitId] ?? UNIT_TEXT[UNIT_ALIAS[unitId] ?? ""];
+  if (own) return { about: own.fn, where: own.where, does: own.does, moves: own.moves };
   const groups = groupsOfUnit(unitId);
   if (groups.length) {
     const g = groups[groups.length - 1];
